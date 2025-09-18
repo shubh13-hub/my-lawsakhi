@@ -7,7 +7,9 @@ import Explore from './pages/Explore';
 import WomensCorner from './pages/WomensCorner';
 import ContactUs from './pages/ContactUs';
 import SOSButton from './components/SOSButton';
-import AichatBot from './pages/AIchatbot';
+import AIChatbot from "./pages/AIChatbot";
+
+
 function App() {
   return (
     <Router>
@@ -19,7 +21,7 @@ function App() {
           <Route path="/explore" element={<Explore />} />
           <Route path="/womens-corner" element={<WomensCorner />} />
           <Route path="/contact" element={<ContactUs />} />
-          <Route path="/chatbot" element={<AichatBot />} /> {/* Add this line */}
+          <Route path="/chatbot" element={<AIChatbot />} /> {/* Add this line */}
         </Routes>
         <SOSButton />
       </div>

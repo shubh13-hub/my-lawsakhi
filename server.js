@@ -4,14 +4,26 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 dotenv.config();
+
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Debug: log API key status (don't print full key in production)
+if (!process.env.GEMINI_API_KEY) {
+  console.error("❌ GEMINI_API_KEY is missing. Check your .env file.");
+} else {
+  console.log("✅ GEMINI_API_KEY loaded (length:", process.env.GEMINI_API_KEY.length, ")");
+}
+console.log("Gemini API Key:", process.env.GEMINI_API_KEY);
+
+
 app.post("/api/gemini", async (req, res) => {
   try {
+    const apiKey = process.env.GEMINI_API_KEY;
+
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -19,7 +31,7 @@ app.post("/api/gemini", async (req, res) => {
       }
     );
 
-    const text = await response.text(); 
+    const text = await response.text();
     console.log("Google API raw response:", text);
 
     let data;
